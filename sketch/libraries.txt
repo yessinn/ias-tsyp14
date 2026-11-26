@@ -1,0 +1,8 @@
+# Wokwi installs these automatically (Library Manager names)
+Adafruit NeoPixel
+Adafruit GFX Library
+Adafruit SSD1306
+HX711 Arduino Library
+MFRC522
+ESP32Servo
+PubSubClient

@@ -1,0 +1,561 @@
+{
+  "version": 1,
+  "author": "IEEE IAS TSYP14 - GPC Smart Depot v2 (5x5 grid)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txtShelf",
+      "top": -360,
+      "left": -430,
+      "attrs": {
+        "text": "STORAGE GRID 5x5  rows A-E, cols 1-5 (A1 top-left)"
+      }
+    },
+    {
+      "type": "wokwi-neopixel-matrix",
+      "id": "strip1",
+      "top": -330,
+      "left": -430,
+      "attrs": {
+        "rows": "5",
+        "cols": "5",
+        "pixelate": "circle"
+      }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -200,
+      "left": 110,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txtTower",
+      "top": -110,
+      "left": -230,
+      "attrs": {
+        "text": "TOWER"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledG",
+      "top": -90,
+      "left": -240,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledA",
+      "top": -90,
+      "left": -200,
+      "attrs": {
+        "color": "orange"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledR",
+      "top": -90,
+      "left": -160,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 0,
+      "left": -255,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 0,
+      "left": -215,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 0,
+      "left": -175,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 60,
+      "left": -380,
+      "attrs": {
+        "volume": "0.3"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txtSlot3",
+      "top": 130,
+      "left": -220,
+      "attrs": {
+        "text": "B1 hand (DC 16A)"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnS3",
+      "top": 150,
+      "left": -200,
+      "attrs": {
+        "color": "blue",
+        "label": "B1",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 210,
+      "left": -420,
+      "attrs": {
+        "horn": "single"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txtServo",
+      "top": 190,
+      "left": -420,
+      "attrs": {
+        "text": "GATE BARRIER"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txtLane",
+      "top": 300,
+      "left": -260,
+      "attrs": {
+        "text": "GATE LANE  A=inside  B=outside"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnLA",
+      "top": 330,
+      "left": -250,
+      "attrs": {
+        "color": "yellow",
+        "label": "Lane A",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnLB",
+      "top": 330,
+      "left": -150,
+      "attrs": {
+        "color": "yellow",
+        "label": "Lane B",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rLA",
+      "top": 400,
+      "left": -250,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rLB",
+      "top": 400,
+      "left": -150,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txtRfid",
+      "top": -40,
+      "left": 250,
+      "attrs": {
+        "text": "GATE RFID (click to tap a card)"
+      }
+    },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid1",
+      "top": -20,
+      "left": 250,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txtBin",
+      "top": 230,
+      "left": 250,
+      "attrs": {
+        "text": "SMART BIN B2 (150 g / breaker)"
+      }
+    },
+    {
+      "type": "wokwi-hx711",
+      "id": "hx1",
+      "top": 250,
+      "left": 250,
+      "attrs": {
+        "type": "5kg"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txtSlot45",
+      "top": 280,
+      "left": 20,
+      "attrs": {
+        "text": "B2 bin / B3 hand"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnS4",
+      "top": 300,
+      "left": 10,
+      "attrs": {
+        "color": "blue",
+        "label": "B2 bin",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnS5",
+      "top": 300,
+      "left": 110,
+      "attrs": {
+        "color": "blue",
+        "label": "B3",
+        "bounce": "0"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "strip1:DIN",
+      "esp:D13",
+      "green",
+      []
+    ],
+    [
+      "strip1:VDD",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "strip1:VSS",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "oled1:SDA",
+      "esp:D21",
+      "blue",
+      []
+    ],
+    [
+      "oled1:SCL",
+      "esp:D22",
+      "orange",
+      []
+    ],
+    [
+      "oled1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "oled1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ledG:A",
+      "esp:D25",
+      "green",
+      []
+    ],
+    [
+      "ledG:C",
+      "r1:1",
+      "black",
+      []
+    ],
+    [
+      "r1:2",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "ledA:A",
+      "esp:D27",
+      "orange",
+      []
+    ],
+    [
+      "ledA:C",
+      "r2:1",
+      "black",
+      []
+    ],
+    [
+      "r2:2",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "ledR:A",
+      "esp:D26",
+      "red",
+      []
+    ],
+    [
+      "ledR:C",
+      "r3:1",
+      "black",
+      []
+    ],
+    [
+      "r3:2",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "bz1:2",
+      "esp:D32",
+      "purple",
+      []
+    ],
+    [
+      "bz1:1",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "btnS3:1.l",
+      "esp:D33",
+      "blue",
+      []
+    ],
+    [
+      "btnS3:2.l",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "servo1:PWM",
+      "esp:D14",
+      "orange",
+      []
+    ],
+    [
+      "servo1:V+",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "servo1:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "btnLA:1.l",
+      "esp:D34",
+      "gold",
+      []
+    ],
+    [
+      "btnLA:2.l",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "rLA:2",
+      "esp:D34",
+      "gold",
+      []
+    ],
+    [
+      "rLA:1",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "btnLB:1.l",
+      "esp:D35",
+      "gold",
+      []
+    ],
+    [
+      "btnLB:2.l",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "rLB:2",
+      "esp:D35",
+      "gold",
+      []
+    ],
+    [
+      "rLB:1",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "rfid1:SDA",
+      "esp:D5",
+      "violet",
+      []
+    ],
+    [
+      "rfid1:SCK",
+      "esp:D18",
+      "violet",
+      []
+    ],
+    [
+      "rfid1:MOSI",
+      "esp:D23",
+      "violet",
+      []
+    ],
+    [
+      "rfid1:MISO",
+      "esp:D19",
+      "violet",
+      []
+    ],
+    [
+      "rfid1:RST",
+      "esp:D4",
+      "white",
+      []
+    ],
+    [
+      "rfid1:3.3V",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "rfid1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "hx1:DT",
+      "esp:RX2",
+      "cyan",
+      []
+    ],
+    [
+      "hx1:SCK",
+      "esp:TX2",
+      "cyan",
+      []
+    ],
+    [
+      "hx1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "hx1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btnS4:1.l",
+      "esp:D15",
+      "blue",
+      []
+    ],
+    [
+      "btnS4:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btnS5:1.l",
+      "esp:D2",
+      "blue",
+      []
+    ],
+    [
+      "btnS5:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
